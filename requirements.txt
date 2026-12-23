@@ -1,0 +1,25 @@
+fastapi
+uvicorn[standard]
+langchain
+langchain-core
+langchain-openai
+langchain-chroma
+langgraph
+chromadb
+python-dotenv
+pydantic
+
+# 1. Accept the incident locally.
+# 2. Store sample historical incidents in a vector database.
+# 3. Convert those incidents into embeddings.
+# 4. Retrieve similar historical incidents using RAG.
+# 5. Pass the incident and retrieved evidence to an LLM.
+# 6. Generate a structured investigation report.
+
+# Class	Responsibility
+# Incident	Defines incident data
+# IncidentService	Accepts and prepares reported incidents
+# RAGService	Creates vector DB, adds documents and retrieves similar incidents
+# LLMService	Connects to the local LLM
+# InvestigationGraph	Orchestrates the investigation workflow
+# main.py	Entry point that reports an incident and displays the result
