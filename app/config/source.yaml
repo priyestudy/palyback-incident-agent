@@ -1,0 +1,33 @@
+sources:
+
+  jira:
+    enabled: true
+    connector: jira
+    base_url: https://your-company.atlassian.net
+    api_endpoint: /rest/api/3/search/jql
+    polling_interval: 300
+    authentication: basic
+    project_key: OTT
+
+    jql: >
+      project = OTT
+      AND Platform = iOS
+      AND labels = player
+      AND (created >= -1d OR updated >= -1d)
+      ORDER BY updated DESC   
+
+  rai:
+    enabled: false 
+    connector: rai
+    base_url: ${RAI_BASE_URL}
+    api_endpoint: /api/playback/events
+    polling_interval: 60
+    authentication: bearer
+
+  firebase:
+    enabled: false
+    connector: firebase
+    integration_type: bigquery_export
+    project_id: ${FIREBASE_PROJECT_ID}
+    dataset: firebase_crashlytics
+    polling_interval: 300
