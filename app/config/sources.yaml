@@ -7,15 +7,11 @@ sources:
     api_endpoint: /rest/api/3/search/jql
     polling_interval: 300
     authentication: basic
-    project_key: PlayerIncidentAgent
+    project_key: PLAYER
 
-    jql: >
-      project = PlayerIncidentAgent
-      AND Platform = iOS
-      AND labels = playback-error
-      AND (created >= -10d OR updated >= -10d)
-      ORDER BY updated DESC   
-
+    
+    jql: "project = PLAYER ORDER BY created DESC"
+    
   rai:
     enabled: false 
     connector: rai

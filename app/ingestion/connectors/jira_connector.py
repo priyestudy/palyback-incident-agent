@@ -34,6 +34,22 @@ class JiraConnector(BaseConnector):
 
         self.jql = config["jql"]
 
+    def get_projects(self):
+
+        url = f"{self.base_url}/rest/api/3/project/search"
+
+        response = self.session.get(url, timeout=30)
+        response.raise_for_status()
+
+        projects = response.json().get("values", [])
+
+        for project in projects:
+            print(
+                f"Name: {project.get('name')} | "
+                f"Key: {project.get('key')} | "
+                f"ID: {project.get('id')}"
+            )
+
     def fetch_events(self):
 
         url = f"{self.base_url}/rest/api/3/search/jql"
@@ -75,7 +91,6 @@ class JiraConnector(BaseConnector):
                 timeout=30
             )
 
-            response.raise_for_status()
 
             data = response.json()
             print("\n========== JIRA DEBUG ==========")
@@ -88,6 +103,9 @@ class JiraConnector(BaseConnector):
             issues = data.get("issues", [])
             all_issues.extend(issues)
 
+            response.raise_for_status()
+
+
             if data.get("isLast", False):
                 break
 
@@ -97,3 +115,4 @@ class JiraConnector(BaseConnector):
                 break
 
         return all_issues
+    

@@ -1,22 +1,26 @@
-# Responsibility: This class represents an incident. It doesn't investigate or retrieve anything.
 
-from datetime import datetime, timezone
-from pydantic import BaseModel, Field
-from uuid import uuid4
+from datetime import datetime
+from typing import Optional, Any
+
+from pydantic import BaseModel
 
 
 class IncidentEvent(BaseModel):
-    incident_id: str = Field(
-        default_factory=lambda: str(uuid4())
-    )
-    platform: str
-    player: str
-    error_code: str
-    description: str
-    region: str
-    app_version: str = "unknown"
-    timestamp: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc)
-    )
+
+    event_id: str
+    source: str
+    event_type: str
+    timestamp: datetime
+
+    platform: Optional[str] = None
+    app_version: Optional[str] = None
+    ios_version: Optional[str] = None
+    device_model: Optional[str] = None
+
+    error_code: Optional[str] = None
+    error_message: Optional[str] = None
+
+    session_id: Optional[str] = None
+    content_id: Optional[str] = None
+
     raw_data: dict[str, Any]
-    status: str = "REPORTED"

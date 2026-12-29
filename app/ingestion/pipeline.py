@@ -31,7 +31,7 @@ class IngestionPipeline:
 
             try:
                 # Step 3: Normalize raw record
-                event = self.normalizer.normalize(
+                event = self.normalizer.normalize_content(
                     self.source,
                     raw_record
                 )
