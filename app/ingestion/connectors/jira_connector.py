@@ -3,7 +3,7 @@ import os
 import requests
 
 from requests.auth import HTTPBasicAuth
-from base_connector import BaseConnector
+from app.ingestion.connectors.base_connector import BaseConnector
 
 
 class JiraConnector(BaseConnector):
@@ -39,6 +39,7 @@ class JiraConnector(BaseConnector):
         url = f"{self.base_url}/rest/api/3/search/jql"
 
         next_page_token = None
+        print(url)
         all_issues = []
 
         while True:
@@ -77,7 +78,13 @@ class JiraConnector(BaseConnector):
             response.raise_for_status()
 
             data = response.json()
-
+            print("\n========== JIRA DEBUG ==========")
+            # print("HTTP Status:", data.status_code)
+            print("JQL:", self.jql)
+            print("Response:", data)
+            print("Issues:", len(data.get("issues", [])))
+            print("Is Last:", data.get("isLast"))
+            print("================================\n")
             issues = data.get("issues", [])
             all_issues.extend(issues)
 

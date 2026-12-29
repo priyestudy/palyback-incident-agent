@@ -1,31 +1,71 @@
 # Run the complete application from the project root:
 
-from app.models.incident import Incident
 from app.services.incident_service import IncidentService
+
+from app.config.config_loader import ConfigLoader
+from app.ingestion.connectors.jira_connector import JiraConnector
+
+from app.ingestion.ingestion_processor.normalizer import EventNormalizer
+from app.ingestion.storage.repisotory import EventRepository 
+from app.ingestion.pipeline import IngestionPipeline 
 
 
 def main():
-    incident = Incident(
-        platform="iOS",
-        player="AVPlayer",
-        error_code="-11800",
-        description=(
-            "Playback fails during video startup. "
-            "Some users receive playback failure "
-            "in Delhi region."
-        ),
-        region="Delhi",
-        app_version="8.2.1"
-    )
-    incident_service = IncidentService()
-    result = incident_service.report_incident(
-        incident
-    )
-    print("\n========== INVESTIGATION REPORT ==========\n")
-    print(result["investigation_report"])
+    # config = ConfigLoader()
+    # sources = config.get_sources()
 
-    print("\n==========================================\n")
+    # for name, settings in sources.items():
+    #     if settings["enabled"]:
+    #         print(f"Initializing connector: {name}")
+
+    config = ConfigLoader()
+
+    jira_config = config.get_source("jira")
+
+    connectors = []
+
+    if jira_config and jira_config["enabled"]:
+        connectors.append(JiraConnector(jira_config))
+
+    repository = EventRepository()
+    normalizer = EventNormalizer()
+
+    pipeline = IngestionPipeline(
+        connectors[0],
+        normalizer,
+        repository,
+        "jira"
+    )
+
+    try:
+        print(pipeline.run())
+    finally:
+        repository.close()
+
+    
+    # incident = Incident(
+    #     platform="iOS",
+    #     player="AVPlayer",
+    #     error_code="-11800",
+    #     description=(
+    #         "Playback fails during video startup. "
+    #         "Some users receive playback failure "
+    #         "in Delhi region."
+    #     ),
+    #     region="Delhi",
+    #     app_version="8.2.1"
+    # )
+    # incident_service = IncidentService()
+    # result = incident_service.report_incident(
+    #     incident
+    # )
+    # print("\n========== INVESTIGATION REPORT ==========\n")
+    # print(result["investigation_report"])
+
+    # print("\n==========================================\n")
 
 
 if __name__ == "__main__":
     main()
+
+

@@ -11,6 +11,7 @@ load_dotenv()
 class ConfigLoader:
 
     def __init__(self):
+        print(Path(__file__).resolve().parent)
 
         config_path = (
             Path(__file__).resolve().parent / "sources.yaml"
@@ -41,6 +42,10 @@ class ConfigLoader:
             return re.sub(r"\$\{([^}]+)\}", replace, value)
 
         return value
+
+    def get_sources(self):
+        return self.config["sources"]
+
 
     def get_source(self, name):
         return self.config["sources"].get(name)

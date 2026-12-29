@@ -1,5 +1,5 @@
 from datetime import datetime
-from ingestion.models.event import IncidentEvent
+from app.models.incident import IncidentEvent
 
 
 class EventNormalizer:

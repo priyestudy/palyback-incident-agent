@@ -3,17 +3,17 @@ sources:
   jira:
     enabled: true
     connector: jira
-    base_url: https://your-company.atlassian.net
+    base_url: https://priye-saurabh.atlassian.net
     api_endpoint: /rest/api/3/search/jql
     polling_interval: 300
     authentication: basic
-    project_key: OTT
+    project_key: PlayerIncidentAgent
 
     jql: >
-      project = OTT
+      project = PlayerIncidentAgent
       AND Platform = iOS
-      AND labels = player
-      AND (created >= -1d OR updated >= -1d)
+      AND labels = playback-error
+      AND (created >= -10d OR updated >= -10d)
       ORDER BY updated DESC   
 
   rai:

@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 from uuid import uuid4
 
 
-class Incident(BaseModel):
+class IncidentEvent(BaseModel):
     incident_id: str = Field(
         default_factory=lambda: str(uuid4())
     )
@@ -18,4 +18,5 @@ class Incident(BaseModel):
     timestamp: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc)
     )
+    raw_data: dict[str, Any]
     status: str = "REPORTED"

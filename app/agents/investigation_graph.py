@@ -85,7 +85,9 @@ class InvestigationGraph:
             "analyse_incident",
             END
         )
-        return builder.compile()
+        app = builder.compile()
+        launch_graph(app)
+        return app
 
     def run(self, incident: dict):
         initial_state = {
@@ -94,3 +96,23 @@ class InvestigationGraph:
             "investigation_report": ""
         }
         return self.graph.invoke(initial_state)
+
+
+
+
+from pathlib import Path
+from langgraph.graph import StateGraph
+import subprocess
+def launch_graph(app):
+    # Generate PNG bytes
+    png_bytes = app.get_graph().draw_mermaid_png()
+
+    # Create output directory
+    output_dir = Path("output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Save graph image
+    image_path = output_dir / "langgraph_workflow.png"
+    image_path.write_bytes(png_bytes)
+
+    print(f"Graph generated: {image_path}")
