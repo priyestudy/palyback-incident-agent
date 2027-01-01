@@ -8,6 +8,8 @@ from app.ingestion.connectors.jira_connector import JiraConnector
 from app.ingestion.ingestion_processor.normalizer import EventNormalizer
 from app.ingestion.storage.repisotory import EventRepository 
 from app.ingestion.pipeline import IngestionPipeline 
+from app.agents.graph import  investigation_graph
+
 
 
 def main():
@@ -18,31 +20,47 @@ def main():
     #     if settings["enabled"]:
     #         print(f"Initializing connector: {name}")
 
-    config = ConfigLoader()
+    # config = ConfigLoader()
 
-    jira_config = config.get_source("jira")
+    # jira_config = config.get_source("jira")
 
-    connectors = []
+    # connectors = []
 
-    if jira_config and jira_config["enabled"]:
-        connectors.append(JiraConnector(jira_config))
+    # if jira_config and jira_config["enabled"]:
+    #     connectors.append(JiraConnector(jira_config))
 
-    repository = EventRepository()
-    normalizer = EventNormalizer()
+    # repository = EventRepository()
+    # normalizer = EventNormalizer()
 
-    pipeline = IngestionPipeline(
-        connectors[0],
-        normalizer,
-        repository,
-        "jira"
-    )
+    # pipeline = IngestionPipeline(
+    #     connectors[0],
+    #     normalizer,
+    #     repository,
+    #     "jira"
+    # )
 
-    try:
-        print(pipeline.run())
-    finally:
-        repository.close()
+    # try:
+    #     print(pipeline.run())
+    # finally:
+    #     repository.close()
+    initial_state = {
+        "incident": {
+            "incident_id": "PLAYER-101",
+            "platform": "iOS",
+            "component": "AVPlayer",
+            "error_code": "-11848",
+            "description": "Playback failure"
+        }
+    }
 
-    
+    result = investigation_graph.invoke(initial_state)
+
+    print("\n========== FINAL STATE ==========")
+
+    for key, value in result.items():
+        print(f"\n{key}: {value}")
+
+
     # incident = Incident(
     #     platform="iOS",
     #     player="AVPlayer",
